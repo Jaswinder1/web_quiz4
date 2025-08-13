@@ -11,13 +11,27 @@ import { ProductDetailComponent } from '../product-detail/product-detail';
 })
 export class ProductsComponent implements OnInit {
   products: Product[] = [];
+  errorMsg = '';
 
   constructor(private productService: ProductService) {}
 
   ngOnInit() {
-    this.productService.getProducts().subscribe(data => {
-      this.products = data;
-      console.log('Products loaded:', data);
+    this.productService.getProducts().subscribe({
+      next: (data: any) => {
+        console.log('RAW API RESPONSE:', data);
+
+        if (data && Array.isArray(data.payload)) {
+          this.products = data.payload;
+        } else {
+          this.products = [];
+          this.errorMsg = 'Unexpected API response format';
+        }
+      },
+      error: (err) => {
+        console.error('Error loading products', err);
+        this.errorMsg = 'Error loading products';
+        this.products = [];
+      }
     });
   }
 }

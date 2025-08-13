@@ -21,15 +21,26 @@ export class AddProductComponent {
     this.productForm = this.fb.group({
       name: ['', Validators.required],
       price: ['', [Validators.required, Validators.min(1)]],
-      description: ['', Validators.required]
+      category: ['', Validators.required]  // matches API
     });
   }
 
   onSubmit() {
     if (this.productForm.valid) {
-      this.productService.addProduct(this.productForm.value).subscribe(() => {
-        alert('Product Added!');
-        this.router.navigate(['/products']);
+      const payload = {
+        ...this.productForm.value,
+        date: new Date().toISOString()  // API expects date
+      };
+
+      this.productService.addProduct(payload).subscribe({
+        next: () => {
+          alert('Product Added!');
+          this.router.navigate(['/products']);
+        },
+        error: (err) => {
+          console.error('Add product failed:', err);
+          alert('Failed to add product. Server might be down.');
+        }
       });
     }
   }

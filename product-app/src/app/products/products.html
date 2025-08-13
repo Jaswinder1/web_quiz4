@@ -1,4 +1,12 @@
-<h2>Products</h2>
-<div *ngFor="let p of products">
-  <app-product-detail [product]="p"></app-product-detail>
+<h1>Products</h1>
+
+<div *ngIf="errorMsg; else showProducts">
+  <p class="error">{{ errorMsg }}</p>
 </div>
+
+<ng-template #showProducts>
+  <p *ngIf="!products.length">No products found.</p>
+  <section>
+    <app-product-detail *ngFor="let p of products" [product]="p"></app-product-detail>
+  </section>
+</ng-template>
