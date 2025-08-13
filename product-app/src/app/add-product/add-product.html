@@ -1,0 +1,22 @@
+<h2>Add Product</h2>
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+  <label>Name:</label>
+  <input formControlName="name">
+  <div *ngIf="productForm.controls['name'].invalid && productForm.controls['name'].touched">
+    Name is required.
+  </div>
+
+  <label>Price:</label>
+  <input type="number" formControlName="price">
+  <div *ngIf="productForm.controls['price'].invalid && productForm.controls['price'].touched">
+    Price must be at least 1.
+  </div>
+
+  <label>Description:</label>
+  <textarea formControlName="description"></textarea>
+  <div *ngIf="productForm.controls['description'].invalid && productForm.controls['description'].touched">
+    Description is required.
+  </div>
+
+  <button type="submit" [disabled]="productForm.invalid">Add Product</button>
+</form>
